@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090c1e">
+<title>小游戏 · SJK</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; min-height: 100%; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 18% 12%, #33418a 0%, #1a214c 38%, #090c1e 100%);
+    color: #e2e8f0;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 24px 16px 40px;
+  }
+  .wrap { width: 100%; max-width: 860px; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+  .back {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: rgba(255,255,255,.6); text-decoration: none; font-size: 14px;
+    transition: color .2s ease;
+  }
+  .back:hover { color: #fff; }
+  .brand { color: #fff; font-size: 18px; font-weight: 500; letter-spacing: .5px; }
+  h1 { margin: 0 0 8px; font-size: 30px; font-weight: 800; color: #fff; letter-spacing: 1px; }
+  .sub { margin: 0 0 26px; color: rgba(255,255,255,.55); font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .card {
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column; gap: 14px;
+    padding: 22px 22px 20px; border-radius: 22px;
+    background: rgba(18, 27, 52, .62);
+    border: 1px solid rgba(148, 163, 184, .2);
+    box-shadow: 0 18px 40px rgba(0,0,0,.28);
+    text-decoration: none; color: inherit;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(201,255,94,.55);
+    background: rgba(24, 36, 68, .72);
+    box-shadow: 0 24px 48px rgba(0,0,0,.38);
+  }
+  .card:active { transform: translateY(-1px) scale(.99); }
+  .icon {
+    width: 68px; height: 68px; border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 38px; line-height: 1;
+    box-shadow: inset 0 0 0 3px rgba(29,43,31,.85), 0 8px 18px rgba(0,0,0,.25);
+  }
+  .icon.frog { background: linear-gradient(160deg, #d9ff8a 0%, #8fdc2f 55%, #5aa81f 100%); }
+  .icon.snake { background: linear-gradient(160deg, #a7f3d0 0%, #34d399 55%, #0f766e 100%); }
+  .card h2 { margin: 0; font-size: 21px; font-weight: 800; color: #fff; }
+  .card p { margin: 0; font-size: 13.5px; line-height: 1.65; color: rgba(226,232,240,.68); flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 99px;
+    background: rgba(255,255,255,.08); color: rgba(226,232,240,.8);
+    border: 1px solid rgba(255,255,255,.12);
+  }
+  .play {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    margin-top: 4px; padding: 11px 16px; border-radius: 99px;
+    font-size: 14px; font-weight: 800; letter-spacing: .5px;
+    background: linear-gradient(180deg, #c9ff62 0%, #8fdc2f 100%);
+    color: #1d2b1f; border: 2px solid #1d2b1f;
+    box-shadow: 0 4px 0 #3f7a17;
+  }
+  .card:hover .play { filter: brightness(1.05); }
+  footer { margin-top: 34px; color: rgba(255,255,255,.28); font-size: 12px; text-align: center; }
+  @media (max-width: 620px) {
+    h1 { font-size: 25px; }
+    .grid { grid-template-columns: 1fr; gap: 14px; }
+    .card { padding: 18px 18px 16px; border-radius: 20px; }
+    .icon { width: 58px; height: 58px; font-size: 32px; border-radius: 16px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="back" href="/">← 返回首页</a>
+      <span class="brand">SJK</span>
+    </header>
+    <h1>小游戏</h1>
+    <p class="sub">选一个游戏开始玩吧</p>
+    <div class="grid">
+      <a class="card" href="/frog-jump/">
+        <div class="icon frog" aria-hidden="true">🐸</div>
+        <h2>青蛙跳跃</h2>
+        <p>踩着平台一直往上跳，千万别掉下去！小心黑洞和 UFO，收集飞行冲刺与超级跳跃道具，手机倾斜即可左右移动。</p>
+        <div class="tags">
+          <span class="tag">跳跃</span>
+          <span class="tag">二段跳</span>
+          <span class="tag">重力感应</span>
+          <span class="tag">可自定义按键</span>
+        </div>
+        <span class="play">开始玩 →</span>
+      </a>
+      <a class="card" href="/snake/">
+        <div class="icon snake" aria-hidden="true">🐍</div>
+        <h2>贪吃蛇</h2>
+        <p>经典贪吃蛇玩法，操控小蛇吃掉食物不断变长，别撞到墙壁和自己。支持键盘方向键与手机触屏滑动操作。</p>
+        <div class="tags">
+          <span class="tag">休闲</span>
+          <span class="tag">经典</span>
+          <span class="tag">触屏可玩</span>
+        </div>
+        <span class="play">开始玩 →</span>
+      </a>
+    </div>
+    <footer>SJK · 小游戏合集</footer>
+  </div>
+</body>
+</html>

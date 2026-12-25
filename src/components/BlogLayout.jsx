@@ -9,7 +9,7 @@ const navLinks = [
   { to: '/', label: '首页' },
   { to: '/about', label: '关于' },
   { to: '/gallery', label: '图片' },
-  { to: '/frog-jump/', label: '小游戏', external: true },
+  { to: '/games/', label: '小游戏', external: true },
   { to: '/guestbook', label: '留言板' },
   { to: '/plans', label: '计划', adminOnly: true },
   { to: '/reading', label: '读书', adminOnly: true },
