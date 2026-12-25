@@ -9,6 +9,7 @@ const navLinks = [
   { to: '/', label: '首页' },
   { to: '/about', label: '关于' },
   { to: '/gallery', label: '图片' },
+  { to: '/frog-jump/', label: '小游戏', external: true },
   { to: '/guestbook', label: '留言板' },
   { to: '/plans', label: '计划', adminOnly: true },
   { to: '/reading', label: '读书', adminOnly: true },
@@ -68,10 +69,17 @@ export default function BlogLayout() {
         {/* Desktop nav */}
         <div className="hidden md:flex items-center gap-8">
           {navLinks.filter(l => !l.adminOnly || user?.email === ADMIN_EMAIL).map(l => (
-            <Link key={l.to} to={l.to}
-              className={`text-sm transition-colors ${location.pathname === l.to ? 'text-white font-medium' : 'text-white/60 hover:text-white'}`}>
-              {l.label}
-            </Link>
+            l.external ? (
+              <a key={l.to} href={l.to}
+                className="text-sm transition-colors text-white/60 hover:text-white">
+                {l.label}
+              </a>
+            ) : (
+              <Link key={l.to} to={l.to}
+                className={`text-sm transition-colors ${location.pathname === l.to ? 'text-white font-medium' : 'text-white/60 hover:text-white'}`}>
+                {l.label}
+              </Link>
+            )
           ))}
           {authReady && user?.email === ADMIN_EMAIL && (
             <Link to="/admin/write"
@@ -111,10 +119,17 @@ export default function BlogLayout() {
       {mobileOpen && (
         <div className="md:hidden flex flex-col gap-4 pb-6">
           {navLinks.filter(l => !l.adminOnly || user?.email === ADMIN_EMAIL).map(l => (
-            <Link key={l.to} to={l.to} onClick={() => setMobileOpen(false)}
-              className={`text-sm ${location.pathname === l.to ? 'text-white font-medium' : 'text-white/60'}`}>
-              {l.label}
-            </Link>
+            l.external ? (
+              <a key={l.to} href={l.to} onClick={() => setMobileOpen(false)}
+                className="text-sm text-white/60">
+                {l.label}
+              </a>
+            ) : (
+              <Link key={l.to} to={l.to} onClick={() => setMobileOpen(false)}
+                className={`text-sm ${location.pathname === l.to ? 'text-white font-medium' : 'text-white/60'}`}>
+                {l.label}
+              </Link>
+            )
           ))}
           {authReady && user?.email === ADMIN_EMAIL && (
             <>
